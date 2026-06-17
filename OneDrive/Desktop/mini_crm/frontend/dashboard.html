@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mini CRM Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>Mini CRM</h2>
+
+    <ul>
+
+        <li>
+            <i class="fas fa-chart-line"></i>
+            Dashboard
+        </li>
+
+        <li>
+            <i class="fas fa-users"></i>
+            Leads
+        </li>
+
+        <li>
+            <i class="fas fa-phone"></i>
+            Follow Ups
+        </li>
+
+        <li>
+            <i class="fas fa-file"></i>
+            Reports
+        </li>
+
+        <li onclick="logout()">
+            <i class="fas fa-right-from-bracket"></i>
+            Logout
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="header">
+
+        <h1>📊 Lead Management Dashboard</h1>
+
+        <button
+        class="add-btn"
+        onclick="openModal()">
+
+            + Add Lead
+
+        </button>
+
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h4>👥 Total Leads</h4>
+            <p id="totalLeads">0</p>
+        </div>
+
+        <div class="card">
+            <h4>🆕 New Leads</h4>
+            <p id="newLeads">0</p>
+        </div>
+
+        <div class="card">
+            <h4>📞 Contacted</h4>
+            <p id="contactedLeads">0</p>
+        </div>
+
+        <div class="card">
+            <h4>✅ Converted</h4>
+            <p id="convertedLeads">0</p>
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <input
+    id="searchInput"
+    class="search-box"
+    placeholder="Search by Name, Email or Source..."
+    onkeyup="searchLeads()">
+
+    <!-- TABLE -->
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Source</th>
+
+                    <th>Notes</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="leadTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ADD LEAD MODAL -->
+
+
+<div id="leadModal" class="modal">
+
+    <div class="modal-content">
+
+        <span
+        class="close"
+        onclick="closeModal()">
+
+            &times;
+
+        </span>
+
+        <h2>Add New Lead</h2>
+
+        <form id="leadForm">
+
+            <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+            required>
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Email Address"
+            required>
+
+            <input
+            type="text"
+            id="phone"
+            placeholder="Phone Number">
+
+           <select id="source">
+
+           <option value="">
+           Select Lead Source
+           </option>
+
+           <option>
+           Website
+           </option>
+
+           <option>
+           LinkedIn
+           </option>
+
+           <option>
+           Instagram
+           </option>
+
+           <option>
+           Referral
+           </option>
+
+           <option>
+           Facebook
+           </option>
+
+           </select>
+
+            <label for="notes">
+            Notes
+            </label>
+
+            <textarea
+            id="notes"
+            rows="4">
+            </textarea>
+
+
+            <button type="submit">
+
+                Save Lead
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
